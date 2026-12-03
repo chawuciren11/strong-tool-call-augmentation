@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=61", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "strong-tool-call-augmentation"
+version = "0.1.0"
+description = "Expand tool-call reasoning from recorded coding-agent trajectories using the v2.4 prompt"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+strong-tool-call = "strong_tool_call.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["strong_tool_call*"]
+
+[tool.setuptools.package-data]
+strong_tool_call = ["prompts/*.txt"]

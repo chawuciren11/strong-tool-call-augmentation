@@ -1,0 +1,43 @@
+{
+  "instance_id": "demo__textlib-001",
+  "messages": [
+    {
+      "role": "user",
+      "content": "The fictional textlib normalize_label function should trim surrounding spaces while preserving internal spaces. Investigate the implementation."
+    },
+    {
+      "role": "assistant",
+      "parts": [
+        {
+          "type": "text",
+          "text": "Let me inspect the implementation first."
+        },
+        {
+          "type": "python",
+          "text": "{\"name\": \"bash\", \"arguments\": {\"command\": \"cat textlib/labels.py\"}}"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "<returncode>0</returncode>\n<output>def normalize_label(label):\n    return label.replace(\" \", \"\")\n</output>"
+    },
+    {
+      "role": "assistant",
+      "parts": [
+        {
+          "type": "text",
+          "text": "The implementation removes all spaces. I need to inspect existing expectations before changing it."
+        },
+        {
+          "type": "python",
+          "text": "{\"name\": \"bash\", \"arguments\": {\"command\": \"cat tests/test_labels.py\"}}"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "<returncode>0</returncode>\n<output>def test_surrounding_spaces():\n    assert normalize_label(\" a \") == \"a\"\n</output>"
+    }
+  ]
+}
